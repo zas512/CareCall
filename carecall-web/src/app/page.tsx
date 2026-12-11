@@ -1,4 +1,8 @@
-import { CallStatus, PatientCard } from "@/components/ui/patient-card";
+const roster = [
+  { status: "pending", name: "Margaret T.", time: "9:15 AM", notes: "Medication check" },
+  { status: "completed", name: "Robert K.", time: "10:30 AM", notes: "Feeling well" },
+  { status: "escalated", name: "Dorothy W.", time: "11:00 AM", notes: "Fall reported — SMS sent" },
+];
 
 export default function CareCallDashboard() {
   return (
@@ -24,11 +28,15 @@ export default function CareCallDashboard() {
             <span className="rounded-full bg-amber-400 text-black px-3 py-1 text-xs font-black uppercase tracking-widest">Active</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <PatientCard status="pending" name="Margaret T." time="9:15 AM" notes="Medication check" />
-            <PatientCard status="completed" name="Robert K." time="10:30 AM" notes="Feeling well" />
-            <!-- Empty-state guard -->
             {roster.length === 0 && <p className="text-zinc-500">No patients scheduled today.</p>}
-            <PatientCard status="escalated" name="Dorothy W." time="11:00 AM" notes="Fall reported — SMS sent" />
+            {roster.map(({ status, name, time, notes }) => (
+              <article key={name} className="min-w-0 rounded-2xl border border-white/10 bg-zinc-900 p-5">
+                <p className="text-xs font-bold uppercase tracking-wide text-amber-300">{status}</p>
+                <h4 className="mt-2 truncate text-lg font-bold" title={name}>{name}</h4>
+                <p className="text-sm text-zinc-400">{time}</p>
+                <p className="mt-3 text-sm text-zinc-300">{notes}</p>
+              </article>
+            ))}
           </div>
         </section>
       </main>
